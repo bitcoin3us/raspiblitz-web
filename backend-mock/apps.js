@@ -32,15 +32,18 @@ router.get("/status", (req, res) => {
 
 router.get("/status_advanced/electrs", (req, res) => {
   console.info("call to /api/apps/status_advanced/electrs");
-  // Same shape as blitz_api's AppStatus for electrs (since blitz_api 8ee5a49).
-  // The page reads only version, local_ip, https_port, hidden_service and
-  // details.initial_sync_done; blitz-v1.12 always sends installed/configured false.
+  // Same shape and values as blitz_api's AppStatus for electrs on `blitz-v1.12`
+  // (since blitz_api 8ee5a49). Its handler never sets installed, configured or
+  // status, so they stay false/false/"offline" even while electrs is running,
+  // as here. The page doesn't read them (the installed redirect uses the app
+  // status list); it reads only version, local_ip, https_port, hidden_service
+  // and details.initial_sync_done.
   res.status(200).json({
     id: "electrs",
     version: "v0.10.10",
-    installed: true,
-    configured: true,
-    status: "online",
+    installed: false,
+    configured: false,
+    status: "offline",
     local_ip: "127.0.0.1",
     http_port: "50001",
     https_port: "50002",
